@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Patron Bookings &amp; Tickets — Cinemax Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-brand">CINEMAX</div>
+    <div class="logo-tagline">Grand Multiplex &amp; Lounge</div>
+  </div>
+  <div class="sidebar-section-label">Navigation</div>
+  <nav class="sidebar-nav">
+    <a href="/"             class="nav-link"><span class="icon">✧</span> Dashboard</a>
+    <a href="/shows.html"   class="nav-link"><span class="icon">◷</span> Show Schedules</a>
+    <a href="/booking.html" class="nav-link"><span class="icon">✦</span> Seat Reservation</a>
+    <a href="/bookings.html"class="nav-link"><span class="icon">◈</span> All Bookings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <span class="gold-text" style="font-weight:600;letter-spacing:.1em;">CINEMAX PREMIER</span><br>
+    DBMS Cinema Suite © 2026
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <span class="topbar-title">Patron Reservation Registry</span>
+    <div class="avatar">VIP</div>
+  </header>
+
+  <main class="content">
+    <div class="page-header anim-fade-up">
+      <div>
+        <h1 class="page-title">Bookings &amp; Cancellations</h1>
+        <div class="page-sub">Review transactions, search attendee records, and release reserved seats</div>
+        <div class="gold-rule"></div>
+      </div>
+      <a href="/booking.html" class="btn btn-primary">+ New Reservation</a>
+    </div>
+
+    <div class="table-wrap anim-fade-up anim-delay-1">
+      <div class="table-header">
+        <span class="table-title">Confirmed Patron Ledger</span>
+        <div class="search-bar">
+          <span class="text-gold">✧</span>
+          <input type="text" id="bookingSearch"
+                 placeholder="Search by name, phone or booking ref…"
+                 oninput="searchBookings()">
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Ref #</th>
+            <th>Client Name</th>
+            <th>Motion Picture</th>
+            <th>Screening Slot</th>
+            <th style="text-align:center;">Seats</th>
+            <th>Amount Paid</th>
+            <th>Date / Time</th>
+            <th>Status</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsBody">
+          <tr><td colspan="9" style="text-align:center;padding:40px;color:var(--muted);">Loading bookings…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ── Confirm Cancel Dialog ─────────────────────────────────────────── -->
+<div class="confirm-backdrop" id="confirmBox">
+  <div class="confirm-box">
+    <div class="confirm-icon">✧</div>
+    <div class="confirm-title">Revoke Reservation?</div>
+    <div class="confirm-text" id="confirmText">This booking will be cancelled and seats will immediately become available to other guests.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" onclick="closeConfirm()">Dismiss</button>
+      <button class="btn btn-danger" onclick="doCancel()">Revoke Booking</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/app.js"></script>
+<script src="/js/bookings.js"></script>
+</body>
+</html>

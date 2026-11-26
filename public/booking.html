@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Seat Reservation — Cinemax Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-brand">CINEMAX</div>
+    <div class="logo-tagline">Grand Multiplex &amp; Lounge</div>
+  </div>
+  <div class="sidebar-section-label">Navigation</div>
+  <nav class="sidebar-nav">
+    <a href="/"             class="nav-link"><span class="icon">✧</span> Dashboard</a>
+    <a href="/shows.html"   class="nav-link"><span class="icon">◷</span> Show Schedules</a>
+    <a href="/booking.html" class="nav-link"><span class="icon">✦</span> Seat Reservation</a>
+    <a href="/bookings.html"class="nav-link"><span class="icon">◈</span> All Bookings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <span class="gold-text" style="font-weight:600;letter-spacing:.1em;">CINEMAX PREMIER</span><br>
+    DBMS Cinema Suite © 2026
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <span class="topbar-title">Seat Reservation Suite</span>
+    <div class="avatar">VIP</div>
+  </header>
+
+  <main class="content">
+    <div class="page-header anim-fade-up">
+      <div>
+        <h1 class="page-title">Curated Seating Selection</h1>
+        <div class="page-sub">Experience uncompromised comfort in our premium auditoriums</div>
+        <div class="gold-rule"></div>
+      </div>
+    </div>
+
+    <!-- ── Show Selector Card ────────────────────────────────────── -->
+    <div class="card mb-20 anim-fade-up anim-delay-1" style="border: 1px solid var(--gold-b2);">
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Performance Date</label>
+          <input type="date" id="bookDate" class="form-control" onchange="loadShowOptions()">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Select Feature &amp; Showtime</label>
+          <select id="showSelect" class="form-control" onchange="loadSeatMap()">
+            <option value="">– Select date to view showtimes –</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Show Details Banner ────────────────────────────────────── -->
+    <div class="show-info-banner anim-fade-up" id="showBanner" style="display:none;">
+      <div>
+        <div class="banner-title gold-text" id="bannerTitle"></div>
+        <div class="banner-meta" id="bannerMeta"></div>
+      </div>
+      <div class="banner-price" id="bannerPrice"></div>
+    </div>
+
+    <!-- ── 2-Column Responsive Layout: Seat Map & Sticky Booking Card ── -->
+    <div class="booking-layout" id="bookingLayout" style="display:none;">
+      
+      <!-- Seat Map Column -->
+      <div class="seat-area-col">
+        <div class="card anim-fade-up anim-delay-2" id="seatMapCard">
+          
+          <!-- Curved Glowing Screen -->
+          <div class="screen-wrap">
+            <div class="screen-curve"></div>
+            <div class="screen-label">CURVED 4K LASER PROJECTION CINEMA SCREEN</div>
+          </div>
+
+          <!-- Dynamic Interactive Seat Map -->
+          <div class="seat-map" id="seatMap"></div>
+
+          <!-- Legend with Gold Styling -->
+          <div class="seat-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#161616;border-color:rgba(255,255,255,.15);"></div>
+              <span>Regular</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#1A1600;border-color:rgba(212,175,55,.35);"></div>
+              <span>Premium (+30%)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#120F1A;border-color:rgba(167,130,220,.35);"></div>
+              <span>Recliner Suite (+80%)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#0E0E0E;border-color:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,.3);">🔒</div>
+              <span>Reserved</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(212,175,55,.5);"></div>
+              <span class="gold-text" style="font-weight:600;">Selected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Booking Summary Card Column -->
+      <aside class="booking-bar anim-fade-up anim-delay-3" id="bookingBar">
+        <div class="booking-summary-title">Reservation Summary</div>
+        
+        <div id="bookingSummaryEmpty" class="booking-summary-empty">
+          <div class="summary-empty-icon">✧</div>
+          <span>Select your desired seats on the interactive floorplan to proceed.</span>
+        </div>
+
+        <div id="bookingSummaryContent" style="display:none;flex-direction:column;gap:14px;">
+          <div class="summary-row">
+            <div class="bar-info-label">Reserved Seats</div>
+            <div class="seat-chips" id="seatChipsContainer"></div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row">
+            <div class="bar-info-label">Total Amount Due</div>
+            <div class="bar-info-value text-gold" id="totalAmount">₹0</div>
+          </div>
+
+          <button class="btn btn-primary btn-full mt-16" onclick="openBookingModal()" id="confirmBtn">
+            ✦ Complete Reservation
+          </button>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state anim-fade-up" id="noShowMsg">
+      <div class="empty-icon">✧</div>
+      <strong>No Showtime Selected</strong>
+      <p>Please select a date and screening above to explore available seats.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Booking Confirmation Modal ────────────────────────────────────── -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Finalise Reservation</span>
+      <button class="btn btn-ghost btn-icon" onclick="closeBookingModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--surface2);border:1px solid var(--gold-b2);padding:16px;margin-bottom:18px;">
+        <div class="text-muted" style="font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);">Selected Seats</div>
+        <div class="fw-500 mt-16" style="margin-top:6px;color:var(--text);" id="modalSeats"></div>
+        <hr class="divider">
+        <div class="text-muted" style="font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);">Total Investment</div>
+        <div style="font-size:1.4rem;font-weight:700;color:var(--gold);margin-top:4px;" id="modalTotal"></div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" id="custName" class="form-control" placeholder="e.g. Lord Sterling">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Contact Number *</label>
+          <input type="tel" id="custPhone" class="form-control" placeholder="10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email (Optional)</label>
+          <input type="email" id="custEmail" class="form-control" placeholder="client@luxurydomain.com">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeBookingModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmBooking()" id="finalConfirmBtn">✦ Confirm &amp; Issue Tickets</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/app.js"></script>
+<script src="/js/booking.js"></script>
+</body>
+</html>

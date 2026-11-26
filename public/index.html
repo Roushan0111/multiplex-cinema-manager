@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cinemax Luxe — Grand Multiplex & Lounge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── Luxury Sidebar ─────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-brand">CINEMAX</div>
+    <div class="logo-tagline">Grand Multiplex &amp; Lounge</div>
+  </div>
+
+  <div class="sidebar-section-label">Navigation</div>
+  <nav class="sidebar-nav">
+    <a href="/"             class="nav-link"><span class="icon">✧</span> Dashboard</a>
+    <a href="/shows.html"   class="nav-link"><span class="icon">◷</span> Show Schedules</a>
+    <a href="/booking.html" class="nav-link"><span class="icon">✦</span> Seat Reservation</a>
+    <a href="/bookings.html"class="nav-link"><span class="icon">◈</span> All Bookings</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span class="gold-text" style="font-weight:600;letter-spacing:.1em;">CINEMAX PREMIER</span><br>
+    DBMS Cinema Suite © 2026
+  </div>
+</aside>
+
+<!-- ── Main Content Area ──────────────────────────────────────────────── -->
+<div class="main-wrap">
+  <header class="topbar">
+    <span class="topbar-title">Executive Dashboard</span>
+    <div class="topbar-search">
+      <span class="topbar-icon">✧</span>
+      <input type="text" placeholder="Search shows, movies…" id="globalSearch">
+    </div>
+    <div class="avatar">VIP</div>
+  </header>
+
+  <main class="content">
+
+    <!-- ── Full-Width Hero Banner (Featured Film) ────────────────────── -->
+    <section class="hero anim-fade-up">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="hero-badge">Now Premiering • IMAX Experience</span>
+        <h1 class="hero-title">Stellar <span class="accent">Odyssey</span></h1>
+        <p class="hero-meta">Sci-Fi &bull; English &bull; 148 Mins &bull; 4K Laser &amp; Dolby Atmos &bull; U/A</p>
+        <div class="hero-actions">
+          <a href="/booking.html" class="btn-gold-hero">✦ Reserve Premiere Seats</a>
+          <a href="/shows.html" class="btn-ghost-hero">Explore Timetable</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-val">5</div>
+          <div class="hero-stat-lbl">Screens</div>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-val">4K</div>
+          <div class="hero-stat-lbl">Laser IMAX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── KPI Cards ────────────────────────────────────────────────── -->
+    <div class="kpi-grid anim-fade-up anim-delay-1" id="kpiGrid">
+      <div class="kpi-card"><div class="skeleton" style="height:65px;"></div></div>
+      <div class="kpi-card"><div class="skeleton" style="height:65px;"></div></div>
+      <div class="kpi-card"><div class="skeleton" style="height:65px;"></div></div>
+      <div class="kpi-card"><div class="skeleton" style="height:65px;"></div></div>
+    </div>
+
+    <!-- ── Charts ──────────────────────────────────────────────────── -->
+    <div class="charts-grid anim-fade-up anim-delay-2">
+      <div class="card">
+        <div class="card-title">✦ Revenue Analytics (Last 7 Days)</div>
+        <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">✧ Screen Occupancy Rate (Today)</div>
+        <div class="chart-wrap"><canvas id="occChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ── Today's Shows Table ──────────────────────────────────────── -->
+    <div class="table-wrap anim-fade-up anim-delay-3">
+      <div class="table-header">
+        <span class="table-title">Today's Curated Programme</span>
+        <a href="/shows.html" class="btn btn-secondary btn-sm">+ Manage Showtimes</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Timing</th>
+            <th>Feature Presentation</th>
+            <th>Hall &amp; Screen</th>
+            <th>Capacity &amp; Occupancy</th>
+            <th>Status</th>
+            <th style="text-align:right;">Reservation</th>
+          </tr>
+        </thead>
+        <tbody id="todayShowsBody">
+          <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--muted);">Loading timetable…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/app.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

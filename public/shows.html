@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Show Schedule &amp; Timetable — Cinemax Luxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-brand">CINEMAX</div>
+    <div class="logo-tagline">Grand Multiplex &amp; Lounge</div>
+  </div>
+  <div class="sidebar-section-label">Navigation</div>
+  <nav class="sidebar-nav">
+    <a href="/"             class="nav-link"><span class="icon">✧</span> Dashboard</a>
+    <a href="/shows.html"   class="nav-link"><span class="icon">◷</span> Show Schedules</a>
+    <a href="/booking.html" class="nav-link"><span class="icon">✦</span> Seat Reservation</a>
+    <a href="/bookings.html"class="nav-link"><span class="icon">◈</span> All Bookings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <span class="gold-text" style="font-weight:600;letter-spacing:.1em;">CINEMAX PREMIER</span><br>
+    DBMS Cinema Suite © 2026
+  </div>
+</aside>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <span class="topbar-title">Programme &amp; Timetable</span>
+    <div class="topbar-search">
+      <span class="topbar-icon">✧</span>
+      <input type="text" placeholder="Filter by feature or hall…" id="showSearch" oninput="filterShows()">
+    </div>
+    <div class="avatar">VIP</div>
+  </header>
+
+  <main class="content">
+    <div class="page-header anim-fade-up">
+      <div>
+        <h1 class="page-title">Curated Screening Schedule</h1>
+        <div class="page-sub">Administer schedules, screening slots and seat pricing with clash prevention</div>
+        <div class="gold-rule"></div>
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add Screening</button>
+    </div>
+
+    <!-- Date navigation & auditorium filter -->
+    <div class="anim-fade-up anim-delay-1" style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+      <div class="date-nav">
+        <button class="btn btn-secondary btn-icon" onclick="changeDate(-1)">◀</button>
+        <div class="date-display" id="dateDisplay"></div>
+        <button class="btn btn-secondary btn-icon" onclick="changeDate(1)">▶</button>
+        <input type="date" id="datePicker" class="form-control" style="width:160px;" onchange="onDatePick()">
+      </div>
+      <select id="screenFilter" class="form-control" style="width:auto;" onchange="loadShows()">
+        <option value="">All Auditoriums</option>
+      </select>
+      <span class="text-muted" id="showCount" style="font-size:.82rem;margin-left:6px;letter-spacing:.05em;"></span>
+    </div>
+
+    <!-- Shows Table -->
+    <div class="table-wrap anim-fade-up anim-delay-2">
+      <table>
+        <thead>
+          <tr>
+            <th>Time Slot</th>
+            <th>Movie Title</th>
+            <th>Language</th>
+            <th>Auditorium</th>
+            <th>Base Fare</th>
+            <th>Occupancy</th>
+            <th>Status</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="showsBody">
+          <tr><td colspan="8" style="text-align:center;padding:40px;color:var(--muted);">Loading programme…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- ── Add / Edit Show Modal ────────────────────────────────────────────── -->
+<div class="modal-backdrop" id="showModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">Screening Details</span>
+      <button class="btn btn-ghost btn-icon" onclick="closeShowModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editShowId">
+      <div class="form-group">
+        <label class="form-label">Motion Picture</label>
+        <select id="movieSelect" class="form-control" onchange="autoFillEnd()"></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Screen / Hall</label>
+          <select id="screenSelect" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" id="showDate" class="form-control">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Commence Time</label>
+          <input type="time" id="startTime" class="form-control" onchange="autoFillEnd()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Conclude Time</label>
+          <input type="time" id="endTime" class="form-control">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Base Seat Fare (₹)</label>
+          <input type="number" id="basePrice" class="form-control" placeholder="220" min="1">
+        </div>
+        <div class="form-group" id="statusGroup" style="display:none;">
+          <label class="form-label">Screening Status</label>
+          <select id="showStatus" class="form-control">
+            <option>Scheduled</option>
+            <option>Running</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeShowModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveShow()">✦ Save Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Confirm Cancel Modal ────────────────────────────────────────────── -->
+<div class="confirm-backdrop" id="confirmBox">
+  <div class="confirm-box">
+    <div class="confirm-icon">✧</div>
+    <div class="confirm-title">Cancel this Screening?</div>
+    <div class="confirm-text">This show will be designated as Cancelled. Double booking and overlap triggers remain active.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" onclick="closeConfirm()">Dismiss</button>
+      <button class="btn btn-danger" onclick="confirmCancelShow()">Confirm Cancellation</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/app.js"></script>
+<script src="/js/shows.js"></script>
+</body>
+</html>
